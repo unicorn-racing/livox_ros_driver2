@@ -1,0 +1,34 @@
+# UNICORN Racing: plain colcon build of the `unicorn` branch on Jazzy and Humble, against our Livox-SDK2 fork.
+name: unicorn-build
+on:
+  push:
+    branches: [unicorn]
+  pull_request:
+    branches: [unicorn]
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        distro: [jazzy, humble]
+    runs-on: ubuntu-latest
+    container: ros:${{ matrix.distro }}-ros-base
+    steps:
+      - name: Livox-SDK2 (unicorn-racing fork, branch unicorn)
+        run: |
+          apt-get update && apt-get install -y git build-essential cmake python3-colcon-common-extensions
+          git clone --depth 1 -b unicorn https://github.com/unicorn-racing/Livox-SDK2.git /tmp/sdk2
+          cmake -S /tmp/sdk2 -B /tmp/sdk2/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/sdk2/build -j"$(nproc)" && cmake --install /tmp/sdk2/build && ldconfig
+      - uses: actions/checkout@v4
+        with:
+          path: src/livox_ros_driver2
+      - name: dependencies
+        run: |
+          rosdep update --rosdistro ${{ matrix.distro }}
+          rosdep install -y --from-paths src --ignore-src --rosdistro ${{ matrix.distro }}
+      - name: build
+        shell: bash
+        run: |
+          . /opt/ros/${{ matrix.distro }}/setup.bash
+          colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release

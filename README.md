@@ -1,3 +1,14 @@
+# livox_ros_driver2 — UNICORN Racing fork
+
+Branch **`unicorn`** = upstream [Livox-SDK/livox_ros_driver2](https://github.com/Livox-SDK/livox_ros_driver2) at
+`2144554` (2026-09-21, Mid-360L support), the commit tested on our cars, plus one change: **ROS 2 by default**
+(`package.xml` = `package_ROS2.xml`; `ROS_EDITION` / `DISTRO_ROS` default to `ROS2` / `$ROS_DISTRO`), so a plain colcon
+workspace builds it without `build.sh`. Needs Livox-SDK2 installed first: our fork
+[unicorn-racing/Livox-SDK2](https://github.com/unicorn-racing/Livox-SDK2) (branch `unicorn`). CI builds both on ROS 2
+Jazzy and Humble. MIT license (Livox).
+
+---
+
 # Livox ROS Driver 2
 
 Livox ROS Driver 2 is the 2nd-generation driver package used to connect LiDAR products produced by Livox, applicable for ROS (noetic recommended) and ROS2 (foxy or humble recommended).
