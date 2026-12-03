@@ -1,3 +1,11 @@
+# [unicorn] plain `colcon build` on ROS 2: default to ROS2 and to the sourced distribution (build.sh passes these).
+if(NOT DEFINED ROS_EDITION)
+  set(ROS_EDITION "ROS2")
+endif()
+if(NOT DEFINED DISTRO_ROS AND DEFINED ENV{ROS_DISTRO})
+  set(DISTRO_ROS "$ENV{ROS_DISTRO}")
+endif()
+
 # judge which cmake codes to use 
 if(ROS_EDITION STREQUAL "ROS1")
 
